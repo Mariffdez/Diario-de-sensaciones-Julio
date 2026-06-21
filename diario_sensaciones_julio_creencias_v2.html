@@ -1,0 +1,361 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+:root{
+  --arena:#F5EFE6;
+  --petroleo:#2E5D4B;
+  --petroleo-light:#4A8C6F;
+  --malva:#8B5E7A;
+  --malva-light:#B08EA0;
+  --malva-pale:#F3EBF0;
+  --cafe:#3D2B1F;
+  --cafe-mid:#7A5A4A;
+  --border:rgba(62,93,75,0.15);
+}
+.planner{background:var(--arena);min-height:600px;border-radius:var(--border-radius-lg);overflow:hidden;border:0.5px solid var(--border)}
+.header{background:var(--petroleo);padding:20px 28px 24px;color:white}
+.header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.logo-img{height:48px;width:auto;object-fit:contain;filter:brightness(0) invert(1)}
+.badge{font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:6px}
+.header h1{font-size:22px;font-weight:500;color:white;margin-bottom:4px}
+.header-sub{font-size:14px;color:rgba(255,255,255,0.7)}
+.progress-bar{background:rgba(255,255,255,0.15);border-radius:4px;height:4px;margin-top:20px}
+.progress-fill{height:100%;border-radius:4px;background:white;transition:width 0.4s ease}
+.progress-label{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:rgba(255,255,255,0.6)}
+.tabs{display:flex;background:white;border-bottom:0.5px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:14px 16px;font-size:11px;font-weight:500;letter-spacing:0.8px;text-transform:uppercase;color:var(--cafe-mid);border:none;background:none;cursor:pointer;position:relative;border-bottom:2px solid transparent;transition:color 0.2s}
+.tab:hover{color:var(--petroleo)}
+.tab.active{color:var(--petroleo);border-bottom-color:var(--petroleo)}
+.tab-pip{width:6px;height:6px;border-radius:50%;background:var(--malva);display:inline-block;margin-left:6px;vertical-align:middle}
+.content{padding:24px 28px 32px}
+.week-header{margin-bottom:20px}
+.week-num{font-size:10px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--malva);margin-bottom:6px}
+.week-theme{font-size:22px;font-weight:500;color:var(--cafe);margin-bottom:4px}
+.week-sub{font-size:14px;color:var(--cafe-mid);line-height:1.5}
+.quote-card{background:var(--malva-pale);border-left:3px solid var(--malva);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:16px 18px;margin:20px 0}
+.quote-label{font-size:10px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--malva);margin-bottom:8px}
+.quote-text{font-size:15px;color:var(--cafe);line-height:1.6;font-style:italic}
+.quote-author{font-size:12px;color:var(--malva-light);margin-top:6px}
+.intencion{background:white;border:0.5px solid var(--border);border-radius:var(--border-radius-md);padding:16px 18px;margin:16px 0;display:flex;gap:12px;align-items:flex-start}
+.intencion-label{font-size:10px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--petroleo);margin-bottom:6px}
+.intencion-text{font-size:15px;color:var(--cafe);line-height:1.6}
+.section-label{font-size:10px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--cafe-mid);margin:20px 0 10px}
+.task{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:white;border:0.5px solid var(--border);border-radius:var(--border-radius-md);margin-bottom:8px;cursor:pointer;transition:all 0.2s}
+.task:hover{border-color:var(--petroleo-light)}
+.task.done{opacity:0.55}
+.checkbox{width:22px;height:22px;border-radius:5px;border:1.5px solid rgba(62,93,75,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all 0.2s;background:white}
+.checkbox.checked{background:var(--petroleo);border-color:var(--petroleo)}
+.task-text{font-size:15px;color:var(--cafe);line-height:1.5;transition:all 0.2s}
+.task-text.done{text-decoration:line-through;color:var(--cafe-mid)}
+.tip-card{background:white;border:0.5px solid var(--border);border-radius:var(--border-radius-md);padding:16px 18px;margin:16px 0;cursor:pointer;transition:all 0.2s}
+.tip-card:hover{border-color:var(--petroleo-light)}
+.tip-header{display:flex;justify-content:space-between;align-items:center}
+.tip-label{font-size:10px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--petroleo)}
+.tip-reveal{font-size:13px;color:var(--cafe-mid);font-style:italic}
+.tip-text{font-size:15px;color:var(--cafe);line-height:1.6;margin-top:12px;padding-top:12px;border-top:0.5px solid var(--border)}
+.pregunta{background:var(--petroleo);border-radius:var(--border-radius-md);padding:20px;margin:16px 0}
+.pregunta-label{font-size:10px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:10px}
+.pregunta-text{font-size:16px;color:white;line-height:1.6;font-style:italic}
+.reflexion{margin:16px 0}
+.reflexion-label{font-size:10px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--malva);margin-bottom:8px}
+.reflexion-prompt{font-size:14px;color:var(--cafe-mid);font-style:italic;margin-bottom:10px;line-height:1.5}
+textarea{width:100%;padding:14px 16px;border:0.5px solid var(--border);border-radius:var(--border-radius-md);font-family:var(--font-sans);font-size:15px;color:var(--cafe);background:white;resize:vertical;min-height:90px;outline:none;line-height:1.6}
+textarea:focus{border-color:var(--petroleo)}
+textarea::placeholder{color:var(--cafe-mid);opacity:0.5;font-style:italic}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-top:20px;border-top:0.5px solid var(--border)}
+.nav-btn{display:flex;align-items:center;gap:8px;font-family:var(--font-sans);font-size:14px;font-weight:500;color:var(--petroleo);background:none;border:none;cursor:pointer;padding:10px 14px;border-radius:var(--border-radius-md);transition:background 0.2s}
+.nav-btn:hover{background:rgba(62,93,75,0.08)}
+.nav-btn.off{color:var(--cafe-mid);pointer-events:none;opacity:0.4}
+.export-btn{display:flex;align-items:center;gap:8px;background:var(--petroleo);color:white;font-family:var(--font-sans);font-weight:500;font-size:14px;padding:12px 22px;border-radius:50px;border:none;cursor:pointer;transition:opacity 0.2s}
+.export-btn:hover{opacity:0.88}
+.reset-btn{display:flex;align-items:center;gap:8px;background:none;color:var(--cafe-mid);font-family:var(--font-sans);font-weight:500;font-size:14px;padding:12px 22px;border-radius:50px;border:0.5px solid var(--border);cursor:pointer;transition:all 0.2s}
+.reset-btn:hover{color:var(--petroleo);border-color:var(--petroleo)}
+.action-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.overview-card{background:white;border:0.5px solid var(--border);border-radius:var(--border-radius-md);padding:16px 18px;margin-bottom:10px;cursor:pointer;display:flex;align-items:center;gap:16px;transition:all 0.2s}
+.overview-card:hover{border-color:var(--petroleo-light);transform:translateY(-1px)}
+.ov-circle{width:40px;height:40px;border-radius:50%;background:var(--malva-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;font-weight:500;color:var(--malva)}
+.ov-circle.done{background:var(--petroleo);color:white}
+.ov-week{font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--malva);margin-bottom:2px}
+.ov-theme{font-size:16px;font-weight:500;color:var(--cafe)}
+.ov-progress{font-size:12px;color:var(--cafe-mid);margin-top:2px}
+.setup-card{background:white;border:0.5px solid var(--border);border-radius:var(--border-radius-lg);padding:20px;margin-bottom:16px}
+.setup-title{font-size:16px;font-weight:500;color:var(--cafe);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+input[type=text]{width:100%;padding:12px 14px;border:0.5px solid var(--border);border-radius:var(--border-radius-md);font-family:var(--font-sans);font-size:15px;color:var(--cafe);background:white;outline:none;transition:border-color 0.2s;margin-bottom:10px}
+input[type=text]:focus{border-color:var(--petroleo)}
+input[type=text]::placeholder{color:var(--cafe-mid);opacity:0.5}
+.footer{background:var(--petroleo);padding:16px 28px;display:flex;align-items:center;justify-content:center;gap:16px}
+.footer-url{font-size:12px;color:rgba(255,255,255,0.55);letter-spacing:0.5px}
+.footer-sep{color:rgba(255,255,255,0.2);font-size:12px}
+.footer-copy{font-size:11px;color:rgba(255,255,255,0.35)}
+</style>
+
+<div class="planner" id="planner">
+<div class="header">
+  <div class="header-top">
+    <img src="https://res.cloudinary.com/dru6deucm/image/upload/v1781897884/LOGO_MF-01_301_e130n2.png" alt="Mariana Fernández" class="logo-img"/>
+    <div style="text-align:right">
+      <div class="badge">Diario de Sensaciones · Julio 2026</div>
+    </div>
+  </div>
+  <h1>Mes de las Creencias</h1>
+  <p class="header-sub">Un mes para detectar, cuestionar, reescribir y reprogramar lo que crees sobre ti.</p>
+  <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+  <div class="progress-label"><span>Progreso del mes</span><span id="prog-text">0 / 12</span></div>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="content" id="content"></div>
+<div class="footer">
+  <img src="https://res.cloudinary.com/dru6deucm/image/upload/v1781897884/LOGO_MF-01_301_e130n2.png" alt="Mariana Fernández" style="height:28px;width:auto;filter:brightness(0) invert(1);opacity:0.7"/>
+  <span class="footer-sep">·</span>
+  <span class="footer-url">marianafernandez.net</span>
+  <span class="footer-sep">·</span>
+  <span class="footer-copy">© La Mujer que Regresa</span>
+</div>
+</div>
+
+<script>
+const DATA = {
+  weeks: [
+    {
+      key:"s1", label:"Sem 1", full:"Semana 1",
+      theme:"Detectar",
+      subtitle:"¿Qué creencias están operando sin que lo sepas?",
+      quote:"\"Hasta que lo inconsciente no se haga consciente, dirigirá tu vida y tú lo llamarás destino.\"",
+      quoteAuthor:"— Carl Jung",
+      intencion:"Esta semana observas sin juzgar. No cambias nada todavía — solo miras. ¿Qué historias sobre ti misma repites sin cuestionarlas?",
+      tareas:[
+        "Escribe 3 frases que empiecen por 'Yo soy...' y observa cómo te hacen sentir en el cuerpo.",
+        "Anota durante 3 días los momentos en que te dices 'no puedo', 'no merezco' o 'no es para mí'.",
+        "Identifica una creencia que hayas heredado de tu familia sin haberla elegido tú."
+      ],
+      tip:"No busques las creencias grandes y obvias. Las más poderosas son las que se sienten como verdades, no como opiniones. Empieza por lo que dices sin pensar.",
+      pregunta:"¿Cuál es la creencia sobre ti misma que llevas más tiempo cargando — y que nunca te has preguntado si es real?",
+      reflexion:"¿Qué encontraste esta semana? ¿Qué te sorprendió de lo que crees sobre ti?"
+    },
+    {
+      key:"s2", label:"Sem 2", full:"Semana 2",
+      theme:"Cuestionar",
+      subtitle:"¿Es verdad lo que crees, o es lo que te enseñaron?",
+      quote:"\"No sufres por lo que te pasa. Sufres por lo que te dices sobre lo que te pasa.\"",
+      quoteAuthor:"— Epicteto",
+      intencion:"Esta semana no aceptas ninguna creencia como verdad automática. Le haces preguntas. La pones en duda. El cuestionamiento no destruye — libera.",
+      tareas:[
+        "Toma la creencia que identificaste la semana pasada y pregúntate: ¿tengo evidencia real de que esto es verdad?",
+        "Escribe 3 momentos de tu vida que contradigan esa creencia.",
+        "Pregúntate: ¿a quién le conviene que yo siga creyendo esto?"
+      ],
+      tip:"El cerebro busca confirmar lo que ya cree. Por eso la evidencia contraria se siente 'rara' o 'como excepción'. Cuando eso pase, es exactamente la señal de que estás en el lugar correcto.",
+      pregunta:"Si supieras con certeza que esa creencia es falsa, ¿qué decisión tomarías hoy que llevas tiempo postergando?",
+      reflexion:"¿Qué se movió en ti al cuestionar lo que creías inamovible? ¿Qué resistencia apareció?"
+    },
+    {
+      key:"s3", label:"Sem 3", full:"Semana 3",
+      theme:"Reescribir",
+      subtitle:"Construir la creencia nueva desde adentro.",
+      quote:"\"Cambia tus pensamientos y cambiarás tu mundo.\"",
+      quoteAuthor:"— Norman Vincent Peale",
+      intencion:"Esta semana no se trata de afirmaciones vacías. Se trata de encontrar una creencia nueva que tu cuerpo pueda reconocer como posible — no perfecta, posible.",
+      tareas:[
+        "Escribe la versión nueva de la creencia. Que empiece por 'Estoy aprendiendo a...' o 'Es posible que yo...' — algo que se sienta real, no aspiracional.",
+        "Lee esa creencia nueva en voz alta por la mañana durante 5 días y observa qué sientes en el cuerpo.",
+        "Encuentra una persona real que viva desde esa creencia nueva. Obsérvala."
+      ],
+      tip:"La creencia nueva no tiene que sentirse verdadera todavía. Solo tiene que sentirse posible. Ahí empieza el cambio real — no en la certeza, sino en la apertura.",
+      pregunta:"¿Qué versión de ti misma podría vivir desde esta creencia nueva? Descríbela con detalle — cómo se mueve, cómo decide, cómo se trata.",
+      reflexion:"¿Cómo suena la creencia nueva en tu propia voz? ¿Qué parte de ti la recibe y qué parte la resiste?"
+    },
+    {
+      key:"s4", label:"Sem 4", full:"Semana 4",
+      theme:"Reprogramar",
+      subtitle:"Hacer que la creencia nueva se quede.",
+      quote:"\"Somos lo que hacemos repetidamente. La excelencia, entonces, no es un acto sino un hábito.\"",
+      quoteAuthor:"— Aristóteles",
+      intencion:"Esta semana anclas. La repetición consciente no es rigidez — es el idioma en que habla el sistema nervioso. Le dices: esto es seguro, esto es mío, esto es real.",
+      tareas:[
+        "Diseña un ritual de 5 minutos para conectar con tu creencia nueva cada mañana — puede incluir movimiento, escritura o respiración.",
+        "Identifica 3 decisiones pequeñas de esta semana que puedas tomar desde la creencia nueva en lugar de desde la antigua.",
+        "Escribe una carta breve de ti hoy a ti misma dentro de 3 meses — desde la creencia ya instalada."
+      ],
+      tip:"La reprogramación no es fuerza de voluntad — es repetición en estado de calma. Por eso el ritual importa: le indica al sistema nervioso que no hay amenaza, que es seguro cambiar.",
+      pregunta:"¿Qué tendrías que soltar para que esta creencia nueva tenga espacio de verdad en tu vida — no solo en tus pensamientos?",
+      reflexion:"Al cerrar este mes, ¿qué sientes que se ha movido? ¿Qué necesita más tiempo — y qué ya no puedes ver igual?"
+    }
+  ]
+};
+
+const LS = "diario_julio_v2";
+let state = {tab:"overview", checked:{}, tips:{}, refs:{}, metaIntention:"", metaGoal:""};
+try{ const s = JSON.parse(localStorage.getItem(LS)); if(s) state=s; }catch(e){}
+const save = () => { try{ localStorage.setItem(LS, JSON.stringify(state)); }catch(e){} };
+
+const totalTasks = () => DATA.weeks.reduce((a,w)=>a+w.tareas.length,0);
+const doneTasks = () => Object.values(state.checked).filter(Boolean).length;
+const weekDone = k => DATA.weeks.find(w=>w.key===k).tareas.filter((_,i)=>state.checked[k+"-"+i]).length;
+const weekTotal = k => DATA.weeks.find(w=>w.key===k).tareas.length;
+const weekPct = k => Math.round((weekDone(k)/weekTotal(k))*100);
+
+const toggle = (k,i) => { state.checked[k+"-"+i]=!state.checked[k+"-"+i]; save(); render(); };
+const toggleTip = k => { state.tips[k]=!state.tips[k]; save(); render(); };
+const goTo = t => { state.tab=t; save(); document.getElementById("planner").scrollIntoView({behavior:"smooth",block:"start"}); render(); };
+const saveRef = (k,v) => { state.refs[k]=v; save(); };
+const saveMeta = (f,v) => { state[f]=v; save(); };
+
+const chkSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+const chevron = open => `<i class="ti ti-chevron-${open?'up':'down'}" style="font-size:16px;color:var(--cafe-mid)"></i>`;
+const circleSvg = (pct,d,t) => {
+  const r=16,c=2*Math.PI*r,fill=(pct/100)*c;
+  return `<svg width="40" height="40" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="${r}" fill="none" stroke="rgba(62,93,75,0.12)" stroke-width="3"/>
+    <circle cx="20" cy="20" r="${r}" fill="none" stroke="${d?'var(--petroleo)':'var(--malva)'}" stroke-width="3" stroke-dasharray="${fill} ${c}" stroke-linecap="round" transform="rotate(-90 20 20)"/>
+    <text x="20" y="25" text-anchor="middle" font-size="10" font-weight="500" fill="var(--cafe)">${t}</text>
+  </svg>`;
+};
+
+function exportar(){
+  const fecha = new Date().toLocaleDateString("es-MX",{month:"long",year:"numeric"});
+  let doc = `Diario de Sensaciones — Julio 2026 · Mes de las Creencias\nMariana Fernández · marianafernandez.net\n© La Mujer que Regresa\n${"─".repeat(50)}\n\n`;
+  doc += `Mi intención del mes: ${state.metaIntention||"(sin completar)"}\nMi meta: ${state.metaGoal||"(sin completar)"}\n\n`;
+  DATA.weeks.forEach(w=>{
+    doc += `${"─".repeat(50)}\n${w.full.toUpperCase()} — ${w.theme}\n`;
+    doc += `Completado: ${weekDone(w.key)}/${weekTotal(w.key)}\n`;
+    w.tareas.forEach((t,i)=>{ doc += `${state.checked[w.key+"-"+i]?"✓":"○"} ${t}\n`; });
+    doc += `\nMi reflexión: ${state.refs[w.key]||"(sin completar)"}\n\n`;
+  });
+  doc += `${"─".repeat(50)}\nProgreso total: ${doneTasks()}/${totalTasks()} tareas\n`;
+  const blob = new Blob([doc],{type:"text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href=url; a.download="diario-julio-2026.txt"; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function render(){
+  const prog = totalTasks()>0 ? Math.round((doneTasks()/totalTasks())*100) : 0;
+  document.getElementById("prog-fill").style.width = prog+"%";
+  document.getElementById("prog-text").textContent = `${doneTasks()} / ${totalTasks()}`;
+
+  const tabs = document.getElementById("tabs");
+  tabs.innerHTML = `
+    <button class="tab ${state.tab==='overview'?'active':''}" onclick="goTo('overview')">Vista general</button>
+    ${DATA.weeks.map(w=>{
+      const d=weekDone(w.key),t=weekTotal(w.key),done=d===t&&t>0;
+      return `<button class="tab ${state.tab===w.key?'active':''}" onclick="goTo('${w.key}')">
+        ${done?`<i class="ti ti-check" style="font-size:12px;margin-right:4px;color:var(--petroleo)"></i>`:""}${w.label}${d>0&&!done?`<span class="tab-pip"></span>`:""}
+      </button>`;
+    }).join("")}
+    <button class="tab ${state.tab==='cierre'?'active':''}" onclick="goTo('cierre')">Cierre</button>
+  `;
+
+  let html = "";
+
+  if(state.tab==="overview"){
+    html += `
+      <div class="setup-card">
+        <div class="setup-title"><i class="ti ti-moon" aria-hidden="true" style="font-size:18px;color:var(--petroleo)"></i> Mi mes de julio</div>
+        <input type="text" placeholder="Mi intención para este mes de Creencias..." value="${(state.metaIntention||"").replace(/"/g,'&quot;')}" oninput="saveMeta('metaIntention',this.value)"/>
+        <input type="text" placeholder="Lo que quiero lograr al final del mes..." value="${(state.metaGoal||"").replace(/"/g,'&quot;')}" oninput="saveMeta('metaGoal',this.value)" style="margin-bottom:0"/>
+      </div>
+      <div class="section-label">Tus cuatro semanas</div>
+      ${DATA.weeks.map(w=>{
+        const d=weekDone(w.key),t=weekTotal(w.key),done=d===t&&t>0,pct=weekPct(w.key);
+        return `<div class="overview-card" onclick="goTo('${w.key}')">
+          <div class="ov-circle ${done?'done':''}">${done?`<i class="ti ti-check" style="font-size:14px"></i>`:`S${w.key.replace("s","")}`}</div>
+          <div class="ov-info">
+            <div class="ov-week">${w.full}</div>
+            <div class="ov-theme">${w.theme}</div>
+            <div class="ov-progress">${w.subtitle}</div>
+          </div>
+          <div>${circleSvg(pct,done,`${d}/${t}`)}</div>
+        </div>`;
+      }).join("")}
+      <div class="action-row">
+        <button class="export-btn" onclick="exportar()"><i class="ti ti-download" aria-hidden="true"></i> Exportar mi mes</button>
+        <button class="reset-btn" onclick="if(confirm('¿Borrar todo y empezar de nuevo?')){localStorage.removeItem('${LS}');location.reload();}"><i class="ti ti-refresh" aria-hidden="true"></i> Nuevo mes</button>
+      </div>
+    `;
+  }
+
+  DATA.weeks.forEach(w=>{
+    if(state.tab!==w.key) return;
+    const wi = DATA.weeks.findIndex(x=>x.key===w.key);
+    const prev = wi>0?DATA.weeks[wi-1]:null;
+    const next = wi<DATA.weeks.length-1?DATA.weeks[wi+1]:null;
+    html += `
+      <div class="week-header">
+        <div class="week-num">${w.full} · Mes de las Creencias</div>
+        <div class="week-theme">${w.theme}</div>
+        <div class="week-sub">${w.subtitle}</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-label">Frase de la semana</div>
+        <div class="quote-text">${w.quote}</div>
+        <div class="quote-author">${w.quoteAuthor}</div>
+      </div>
+      <div class="intencion">
+        <i class="ti ti-compass" aria-hidden="true" style="font-size:18px;color:var(--petroleo);margin-top:2px;flex-shrink:0"></i>
+        <div>
+          <div class="intencion-label">Intención de la semana</div>
+          <div class="intencion-text">${w.intencion}</div>
+        </div>
+      </div>
+      <div class="section-label">Tus prácticas de esta semana</div>
+      ${w.tareas.map((t,i)=>{
+        const done=state.checked[w.key+"-"+i];
+        return `<div class="task ${done?'done':''}" onclick="toggle('${w.key}',${i})">
+          <div class="checkbox ${done?'checked':''}">${done?chkSvg:""}</div>
+          <div class="task-text ${done?'done':''}">${t}</div>
+        </div>`;
+      }).join("")}
+      <div class="tip-card" onclick="toggleTip('${w.key}')">
+        <div class="tip-header">
+          <span class="tip-label"><i class="ti ti-bulb" aria-hidden="true" style="font-size:14px;margin-right:4px"></i>Consejo de la semana</span>
+          <span style="display:flex;align-items:center;gap:6px">${!state.tips[w.key]?`<span class="tip-reveal">Toca para revelar</span>`:""} ${chevron(state.tips[w.key])}</span>
+        </div>
+        ${state.tips[w.key]?`<div class="tip-text">${w.tip}</div>`:""}
+      </div>
+      <div class="pregunta">
+        <div class="pregunta-label"><i class="ti ti-question-mark" aria-hidden="true" style="font-size:14px;margin-right:4px"></i>Pregunta de fondo</div>
+        <div class="pregunta-text">${w.pregunta}</div>
+      </div>
+      <div class="reflexion">
+        <div class="reflexion-label"><i class="ti ti-feather" aria-hidden="true" style="font-size:14px;margin-right:4px"></i>Mi reflexión de cierre</div>
+        <div class="reflexion-prompt">${w.reflexion}</div>
+        <textarea placeholder="Escribe aquí tu reflexión..." oninput="saveRef('${w.key}',this.value)">${(state.refs[w.key]||"").replace(/</g,"&lt;")}</textarea>
+      </div>
+      <div class="nav">
+        <button class="nav-btn ${!prev?'off':''}" onclick="${prev?`goTo('${prev.key}')`:'void(0)'}"><i class="ti ti-arrow-left" aria-hidden="true"></i> ${prev?prev.full:""}</button>
+        <button class="nav-btn" onclick="goTo('overview')">Vista general</button>
+        <button class="nav-btn ${!next?'off':''}" onclick="${next?`goTo('${next.key}')`:'void(0)'}">${next?next.full:""} <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+      </div>
+    `;
+  });
+
+  if(state.tab==="cierre"){
+    html += `
+      <div style="text-align:center;padding:8px 0 24px">
+        <i class="ti ti-star" style="font-size:36px;color:var(--malva)" aria-hidden="true"></i>
+        <div style="font-size:20px;font-weight:500;color:var(--petroleo);margin:12px 0 8px">Cerrando julio</div>
+        <div style="font-size:14px;color:var(--cafe-mid);line-height:1.6;max-width:380px;margin:0 auto 24px">Has trabajado un mes entero con tus creencias. Eso no es menor. Antes de limpiar y pasar a agosto, exporta tu resumen.</div>
+      </div>
+      <div class="pregunta" style="margin-bottom:20px">
+        <div class="pregunta-label"><i class="ti ti-question-mark" aria-hidden="true" style="font-size:14px;margin-right:4px"></i>Pregunta de integración del mes</div>
+        <div class="pregunta-text">¿Cuál es la diferencia más real entre la mujer que empezó este mes y la que lo está cerrando? No en teoría — en el cuerpo, en las decisiones, en lo que ya no puedes ver igual.</div>
+      </div>
+      <div class="reflexion">
+        <div class="reflexion-label"><i class="ti ti-feather" aria-hidden="true" style="font-size:14px;margin-right:4px"></i>Mi integración</div>
+        <div class="reflexion-prompt">Escribe libremente. Sin estructura. Lo que sea que necesite salir.</div>
+        <textarea placeholder="Escribe aquí tu cierre del mes..." oninput="saveRef('cierre',this.value)">${(state.refs["cierre"]||"").replace(/</g,"&lt;")}</textarea>
+      </div>
+      <div class="action-row">
+        <button class="export-btn" onclick="exportar()"><i class="ti ti-download" aria-hidden="true"></i> Exportar y guardar</button>
+        <button class="reset-btn" onclick="if(confirm('¿Borrar todo y empezar agosto?')){localStorage.removeItem('${LS}');location.reload();}"><i class="ti ti-refresh" aria-hidden="true"></i> Pasar a agosto</button>
+      </div>
+    `;
+  }
+
+  document.getElementById("content").innerHTML = html;
+}
+
+render();
+</script>
